@@ -38,8 +38,9 @@ Aplikasi Android berbasis **Jetpack Compose** dengan pola arsitektur **MVVM (Mod
 - **Model**: `Book.kt`, `BookData.kt`, dan `BookRepository.kt` sebagai penyedia dan pengelola data.
 - **View**: `BookListScreen.kt`, `BookDetailScreen.kt`, dan `MainActivity.kt` sebagai tampilan deklaratif Compose yang mengamati state dan bereaksi terhadap aksi pengguna.
 - **ViewModel**: `BookViewModel.kt` sebagai jembatan yang menghubungkan View dan Model, mengisolasi logika bisnis, serta menjaga state UI menggunakan `mutableStateOf` dan `viewModelScope`.
-
 ##Berikut Screenshoot In Apps
+
+
 <img width="307" height="686" alt="Screenshot 2026-12-10 132041" src="https://github.com/user-attachments/assets/219d3464-7dff-4ad7-ae5d-b711ba0ab04d" />
 <img width="308" height="683" alt="Screenshot 2026-12-10 132016" src="https://github.com/user-attachments/assets/dea49704-b005-4856-8ab0-a609611b5a28" />
 <img width="310" height="688" alt="Screenshot 2026-12-10 132030" src="https://github.com/user-attachments/assets/3b86e2dc-982d-4d75-8bf9-2be789ab97ae" />
