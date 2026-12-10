@@ -24,13 +24,61 @@ fun BookDetailScreen(
     book: Book?,
     onBack: () -> Unit
 ) {
-    // TODO T1: Buat Column (fillMaxSize, padding 16.dp) berisi:
-    //  - tombol kembali: TextButton(onClick = onBack) { Text("←") }
-    //  - jika book == null: Text("Buku tidak ditemukan")
-    //  - jika tidak:
-    //    - judul buku (gaya headlineSmall)
-    //    - nama penulis
-    //    - Text("Tahun terbit: ...") berisi book.year
-    //    - Text("Sinopsis") dengan gaya titleMedium, lalu book.synopsis
-    //  Semua teks harus diambil dari objek book, bukan diketik langsung.
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        TextButton(onClick = onBack) {
+            Text("← Kembali")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (book == null) {
+            Text(
+                text = "Buku tidak ditemukan",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.error
+            )
+        } else {
+            Text(
+                text = book.title,
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "Penulis: ${book.author}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "Tahun terbit: ${book.year}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Sinopsis",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = book.synopsis,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
 }

@@ -1,43 +1,40 @@
-# Kuis PAB — Perpustakaan Mini (Starter)
+# Aplikasi Perpustakaan Mini (Kuis PAB)
 
-Proyek starter untuk Kuis Pengembangan Aplikasi Bergerak (SIF502), studi kasus
-**Perpustakaan Mini**. Baca naskah soal kuis sebelum mulai:
-[Naskah-Soal-Perpustakaan-Mini.pdf](Naskah-Soal-Perpustakaan-Mini.pdf).
+Aplikasi Android berbasis **Jetpack Compose** dengan pola arsitektur **MVVM (Model-View-ViewModel)** yang menampilkan koleksi buku perpustakaan serta detail informasinya secara fully offline.
 
-> Saat mengumpulkan, ganti seluruh isi README ini dengan jawaban yang diminta
-> pada Bagian I naskah soal (maksimal 3 baris).
+---
 
-## Cara mengambil proyek
+## 1. Layar yang Dibuat
 
-1. Tekan tombol **Use this template → Create a new repository** di kanan atas halaman ini.
-2. Beri nama `pab-perpustakaan-mini-NIM` (ganti NIM dengan NIM Anda) dan pilih **Public**.
-3. Clone repository milik Anda:
+1. **Layar Daftar Buku (`BookListScreen`)**
+   - Menampilkan daftar koleksi buku yang tersedia (Judul & Penulis) menggunakan `LazyColumn` dan pembatas baris (`HorizontalDivider`).
+   - Memiliki header modern bertema Material 3 `"📚 Daftar Buku"` dan tombol **"🔄 Muat Ulang"** untuk memicu pengambilan ulang data secara dinamis.
+2. **Layar Loading (`Loading State`)**
+   - Tampilan saat data sedang diambil secara asinkron dari repository (`isLoading = true`).
+   - Menampilkan indikator `CircularProgressIndicator` di tengah layar selama 1 detik.
+3. **Layar Detail Buku (`BookDetailScreen`)**
+   - Menampilkan rincian informasi buku yang dipilih (Judul, Penulis, Tahun Terbit, dan Sinopsis).
+   - Memiliki tombol navigasi **"← Kembali"** untuk kembali ke layar daftar utama.
 
-   ```bash
-   git clone https://github.com/USERNAME/pab-perpustakaan-mini-NIM.git
-   ```
+---
 
-4. Buka folder hasil clone di Android Studio, tunggu Gradle sync selesai, lalu jalankan.
-   Layar masih kosong. Itu normal.
-5. Buka **View → Tool Windows → TODO** untuk melihat semua bagian yang harus dikerjakan.
+## 2. Pembagian Komponen (UI, ViewModel, Repository)
 
-## Isi proyek
+- **UI Layer (Tampilan)**:
+  - `BookListScreen.kt` — Komponen antarmuka daftar buku dan tombol muat ulang.
+  - `BookDetailScreen.kt` — Komponen antarmuka detail lengkap informasi buku.
+  - `MainActivity.kt` — Komponen entry point dan pengatur navigasi (`NavHost`).
+- **ViewModel Layer (Logika State UI)**:
+  - `BookViewModel.kt` — Mengelola state UI (`books` & `isLoading`), memicu coroutine pemuatan data, dan menyediakan logika pencarian `getBookById()`.
+- **Repository / Data Layer (Sumber Data)**:
+  - `BookRepository.kt` — Mengelola pemanggilan data dari data source dengan simulasi waktu tunggu.
+  - `BookData.kt` — Menyimpan daftar data dummy (`dummyBooks`).
+  - `Book.kt` — Data class model entity objek buku.
 
-```
-app/src/main/java/id/uii/pab/perpustakaanmini/
-├── MainActivity.kt                ← ada TODO (T1, T2)
-├── model/Book.kt                  ← SUDAH JADI, jangan diubah
-├── data/BookData.kt               ← ada TODO (T1)
-├── data/BookRepository.kt         ← ada TODO (T3)
-├── ui/BookViewModel.kt            ← ada TODO (T2, T3)
-├── ui/BookListScreen.kt           ← ada TODO (T1, T2)
-├── ui/BookDetailScreen.kt         ← ada TODO (T1)
-└── ui/theme/                      ← SUDAH JADI
-```
+---
 
-## Aturan singkat
+## 3. Penerapan Arsitektur MVVM (Model-View-ViewModel)
 
-- Tulis kode hanya di bagian bertanda `// TODO`.
-- Jangan mengubah `build.gradle.kts`, menambah library, atau menambah dependency.
-- Aplikasi harus berjalan tanpa internet.
-- Commit dan push ke repository Anda sebelum waktu kuis berakhir.
+- **Model**: `Book.kt`, `BookData.kt`, dan `BookRepository.kt` sebagai penyedia dan pengelola data.
+- **View**: `BookListScreen.kt`, `BookDetailScreen.kt`, dan `MainActivity.kt` sebagai tampilan deklaratif Compose yang mengamati state dan bereaksi terhadap aksi pengguna.
+- **ViewModel**: `BookViewModel.kt` sebagai jembatan yang menghubungkan View dan Model, mengisolasi logika bisnis, serta menjaga state UI menggunakan `mutableStateOf` dan `viewModelScope`.
